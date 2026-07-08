@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>Thank You | Md Shakib Hossain</title>
+    <meta name="description" content="Thank you for contacting Md Shakib Hossain.">
+    <link rel="canonical" href="https://shakib-me.github.io/me/thank-you.html">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/logo.png">
+    <link rel="apple-touch-icon" href="img/shakib.jpeg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
+
+    <style>
+        :root {
+            --page-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --main-text: #000000;
+            --muted-text: #334155;
+            --border: #dbeafe;
+            --accent: #2563eb;
+            --accent-dark: #1d4ed8;
+            --soft-accent: #eff6ff;
+        }
+
+        .dark {
+            --page-bg: #020617;
+            --card-bg: #0f172a;
+            --main-text: #ffffff;
+            --muted-text: #e2e8f0;
+            --border: #1e3a8a;
+            --accent: #60a5fa;
+            --accent-dark: #3b82f6;
+            --soft-accent: #0b1736;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(59, 130, 246, 0.22), transparent 34rem),
+                radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.14), transparent 30rem),
+                var(--page-bg);
+            color: var(--main-text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .thank-you-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 80px rgba(15, 23, 42, 0.16);
+        }
+
+        .success-ring {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+
+        .soft-panel {
+            background: var(--soft-accent);
+            color: var(--muted-text);
+        }
+
+        .muted {
+            color: var(--muted-text);
+        }
+    </style>
+</head>
+<body>
+    <main class="min-h-screen px-6 py-8 flex items-center justify-center">
+        <section class="w-full max-w-3xl thank-you-card rounded-2xl p-8 md:p-12 text-center">
+            <a href="index.html" class="inline-flex justify-center mb-10" aria-label="Back to portfolio home">
+                <img src="img/logo.png" alt="Shakib.dev logo" class="h-14 w-auto object-contain" width="959" height="260">
+            </a>
+
+            <div class="mx-auto mb-8 h-24 w-24 rounded-full success-ring flex items-center justify-center shadow-lg">
+                <span class="text-5xl text-white leading-none" aria-hidden="true">&#10003;</span>
+            </div>
+
+            <p class="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold soft-panel mb-5">
+                Message received successfully
+            </p>
+
+            <h1 id="thankTitle" class="text-4xl md:text-5xl font-bold tracking-tight mb-5">
+                Thank you!
+            </h1>
+
+            <p id="thankMessage" class="muted text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-8">
+                Your project details have been saved. I'll review your message and get back to you as soon as possible.
+            </p>
+
+            <div class="soft-panel rounded-xl p-5 text-left mb-9">
+                <h2 class="text-base font-bold text-current mb-2">What happens next?</h2>
+                <p class="text-sm md:text-base leading-relaxed">
+                    I will check your requirements, budget, and timeline, then reply with the best next step for your web project.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="index.html" class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700">
+                    Back to Portfolio
+                </a>
+                <a href="index.html#contact" class="inline-flex items-center justify-center rounded-lg border border-blue-600 px-6 py-3 font-semibold text-blue-600 transition hover:bg-blue-50 dark:text-blue-300 dark:hover:bg-blue-950">
+                    Send Another Message
+                </a>
+                <a href="https://wa.me/8801775534350" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-lg border border-green-600 px-6 py-3 font-semibold text-green-700 transition hover:bg-green-50 dark:text-green-300 dark:hover:bg-green-950">
+                    WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        try {
+            const submission = JSON.parse(sessionStorage.getItem('contactSubmission') || '{}');
+            const name = typeof submission.name === 'string' ? submission.name.trim() : '';
+            const service = typeof submission.service === 'string' ? submission.service.trim() : '';
+
+            if (name) {
+                document.getElementById('thankTitle').textContent = `Thank you, ${name}!`;
+            }
+
+            if (service) {
+                document.getElementById('thankMessage').textContent =
+                    `Your ${service.toLowerCase()} request has been saved. I'll review your details and get back to you as soon as possible.`;
+            }
+        } catch (error) {
+            sessionStorage.removeItem('contactSubmission');
+        }
+    </script>
+</body>
+</html>

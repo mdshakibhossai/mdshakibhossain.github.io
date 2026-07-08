@@ -71,6 +71,11 @@
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -79,6 +84,25 @@
         :root {
             --primary-color: #3b82f6;
             --primary-dark: #1d4ed8;
+            --page-bg: #f8fafc;
+            --section-bg: #ffffff;
+            --surface-bg: #f1f5f9;
+            --surface-strong: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --nav-bg: rgba(255, 255, 255, 0.94);
+            --main-text: #000000;
+            --border-soft: #d4d4d8;
+        }
+
+        .dark {
+            --page-bg: #020617;
+            --section-bg: #0f172a;
+            --surface-bg: #111827;
+            --surface-strong: #1e293b;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --nav-bg: rgba(2, 6, 23, 0.94);
+            --main-text: #ffffff;
+            --border-soft: #334155;
         }
 
         html {
@@ -89,6 +113,8 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             line-height: 1.6;
             overflow-x: hidden;
+            background-color: var(--page-bg) !important;
+            color: var(--main-text) !important;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
@@ -107,8 +133,109 @@
         }
         
         .dark body {
-            background-color: #0f172a;
-            color: #e2e8f0;
+            background-color: var(--page-bg) !important;
+            color: var(--main-text) !important;
+        }
+
+        header,
+        .bg-white\/90 {
+            background-color: var(--nav-bg) !important;
+        }
+
+        .site-header {
+            position: sticky !important;
+            top: 0;
+            min-height: 54px;
+            overflow: visible;
+            z-index: 50;
+        }
+
+        .site-header::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--nav-bg);
+        }
+
+        .site-nav {
+            min-height: 54px;
+        }
+
+        .site-logo-img {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        #home {
+            min-height: calc(100vh - 54px);
+            min-height: calc(100svh - 54px);
+        }
+
+        section.bg-white,
+        footer {
+            background-color: var(--section-bg) !important;
+            color: var(--main-text) !important;
+            border-color: var(--border-soft) !important;
+        }
+
+        body.bg-gray-50,
+        section.bg-gray-50 {
+            background-color: var(--page-bg) !important;
+        }
+
+        .bg-gray-50,
+        .bg-gray-100,
+        .bg-gray-200 {
+            background-color: var(--surface-bg) !important;
+        }
+
+        .bg-white\/50,
+        .bg-white\/70 {
+            background-color: var(--glass-bg) !important;
+        }
+
+        html.dark .dark\:bg-gray-900,
+        html.dark .dark\:bg-gray-900\/90 {
+            background-color: var(--page-bg) !important;
+        }
+
+        html.dark .dark\:bg-gray-800 {
+            background-color: var(--section-bg) !important;
+        }
+
+        html.dark .dark\:bg-gray-700,
+        html.dark .dark\:bg-gray-800\/50,
+        html.dark .dark\:bg-gray-800\/70 {
+            background-color: var(--surface-strong) !important;
+        }
+
+        :is(header, section:not(.hero-bg), footer) :is(
+            .text-gray-400,
+            .text-gray-500,
+            .text-gray-600,
+            .text-gray-700,
+            .text-gray-800,
+            .text-gray-900
+        ) {
+            color: #000000 !important;
+        }
+
+        html.dark :is(header, section:not(.hero-bg), footer) :is(
+            .text-gray-300,
+            .text-gray-400,
+            .text-gray-500,
+            .text-gray-600,
+            .text-gray-700,
+            .text-gray-800,
+            .text-gray-900,
+            .dark\:text-gray-300,
+            .dark\:text-gray-400,
+            .dark\:text-white
+        ) {
+            color: #ffffff !important;
         }
         
         /* Custom scrollbar */
@@ -214,26 +341,60 @@
         }
         
         .about-bg {
-            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+            background: linear-gradient(rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.96)),
                         url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');
             background-size: cover;
             background-position: center;
         }
         
         .dark .about-bg {
-            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), 
+            background: linear-gradient(rgba(2, 6, 23, 0.93), rgba(2, 6, 23, 0.93)),
                         url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');
+        }
+
+        .about-card {
+            min-height: 100%;
+            border: 1px solid rgba(59, 130, 246, 0.14);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .dark .about-card {
+            border-color: rgba(96, 165, 250, 0.18);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+        }
+
+        .about-location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, max-content));
+            gap: 12px;
+            align-items: center;
+        }
+
+        .about-location-grid > span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            line-height: 1.2;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .about-skill-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         
         .skills-bg {
-            background: linear-gradient(rgba(249, 250, 251, 0.9), rgba(249, 250, 251, 0.9)), 
+            background: linear-gradient(rgba(248, 250, 252, 0.96), rgba(248, 250, 252, 0.96)),
                         url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
             background-size: cover;
             background-position: center;
         }
         
         .dark .skills-bg {
-            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), 
+            background: linear-gradient(rgba(2, 6, 23, 0.93), rgba(2, 6, 23, 0.93)),
                         url('https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
         }
         
@@ -350,9 +511,50 @@
             transition: box-shadow 0.3s ease;
         }
 
+        @media (max-width: 1023px) {
+            .about-location-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .about-skill-card {
+                justify-content: flex-start;
+            }
+        }
+
         @media (max-width: 767px) {
             .hero-bg {
                 background-attachment: scroll;
+            }
+
+            [id] {
+                scroll-margin-top: 72px;
+            }
+
+            .site-header,
+            .site-nav {
+                min-height: 52px;
+            }
+
+            .site-logo-img {
+                height: 2rem !important;
+            }
+
+            #home {
+                min-height: calc(100vh - 52px);
+                min-height: calc(100svh - 52px);
+            }
+
+            .about-location-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .about-location-grid > span {
+                width: 100%;
+                white-space: normal;
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+                font-size: 0.875rem;
             }
 
             .gallery-grid {
@@ -377,6 +579,12 @@
                 right: 10px;
             }
         }
+
+        @media (max-width: 359px) {
+            .about-location-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800">
@@ -391,8 +599,8 @@
     </div>
     
     <!-- Header / Navbar -->
-    <header class="fixed w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm z-50 shadow-sm">
-        <nav class="max-w-6xl mx-auto px-6 py-4" aria-label="Primary navigation">
+    <header class="site-header top-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm z-50 shadow-sm">
+        <nav class="site-nav max-w-6xl mx-auto px-4 sm:px-6 py-2" aria-label="Primary navigation">
             <div class="flex justify-between items-center">
                 
                 <!-- Logo -->
@@ -400,7 +608,7 @@
                     <img 
                         src="img/logo.png" 
                         alt="Shakib.dev logo"
-                        class="h-12 w-auto object-contain"
+                        class="site-logo-img h-9 md:h-10 w-auto object-contain"
                         width="959"
                         height="260"
                         loading="eager"
@@ -410,7 +618,7 @@
                 </a>
                 
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-8">
+                <div class="hidden md:flex items-center space-x-7">
                     <a href="#home" class="nav-link text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Home</a>
                     <a href="#about" class="nav-link text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">About</a>
                     <a href="#skills" class="nav-link text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Skills</a>
@@ -419,14 +627,14 @@
                     <a href="#contact" class="nav-link text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium">Contact</a>
                     
                     <!-- Dark Mode Toggle -->
-                    <button type="button" id="themeToggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" aria-label="Toggle dark mode">
+                    <button type="button" id="themeToggle" class="h-9 w-9 inline-flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" aria-label="Toggle dark mode">
                         <i id="sunIcon" class="fas fa-sun text-yellow-500"></i>
                         <i id="moonIcon" class="fas fa-moon text-blue-400 hidden"></i>
                     </button>
                 </div>
                 
                 <!-- Mobile Menu Button -->
-                <button type="button" id="mobileMenuBtn" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-700" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle mobile menu">
+                <button type="button" id="mobileMenuBtn" class="md:hidden h-9 w-9 inline-flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-700" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle mobile menu">
                     <i class="fas fa-bars text-gray-700 dark:text-gray-300"></i>
                 </button>
             </div>
@@ -455,14 +663,14 @@
 
     <main id="mainContent">
     <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center pt-16 px-6 hero-bg text-white" aria-labelledby="hero-title">
+    <section id="home" class="min-h-screen flex items-center pt-16 md:pt-16 px-6 hero-bg text-white" aria-labelledby="hero-title">
         <div class="max-w-6xl mx-auto w-full">
             <div class="grid lg:grid-cols-2 gap-12 items-center">
                 <div>
                     <!-- Status Badge -->
-                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/20 backdrop-blur-sm mb-8">
-                        <div class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
-                        <span class="text-sm font-medium">Open to Work</span>
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-blue-700/80 border border-blue-300/40 backdrop-blur-md shadow-lg mb-8">
+                        <div class="w-2.5 h-2.5 bg-green-400 rounded-full mr-2 animate-pulse"></div>
+                        <span class="text-sm font-semibold text-white">Open to Work</span>
                     </div>
                     
                     <!-- Main Heading -->
@@ -520,131 +728,113 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 px-6 about-bg">
+    <section id="about" class="pt-28 md:pt-32 pb-20 px-4 sm:px-6 about-bg">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">About Me</h2>
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 md:mb-12">About Me</h2>
             
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <!-- About Content -->
-                <div class="space-y-6">
-                    <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                        I'm a passionate Full-Stack Developer with expertise in Python, Django, and React.js. 
-                        Over the past few years, I've built and deployed several Python/Django applications 
-                        integrating modern technologies like React.js, Docker, and PostgreSQL/MySQL.
-                    </p>
-                    
-                    <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                        My passion is building secure, scalable, and elegant web solutions with clean, 
-                        maintainable code. I'm currently seeking Python Developer roles focused on 
-                        Django, REST API development, and Full-Stack web projects.
-                    </p>
-                    
-                    <div class="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">
-                            Open to Opportunities in:
-                        </h3>
+            <div class="about-copy grid lg:grid-cols-2 gap-6 lg:gap-10 mb-8 lg:mb-10">
+                <p class="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                    I'm a passionate Full-Stack Developer with expertise in Python, Django, and React.js.
+                    Over the past few years, I've built and deployed several Python/Django applications
+                    integrating modern technologies like React.js, Docker, and PostgreSQL/MySQL.
+                </p>
 
-                        <div class="flex flex-wrap gap-3">
+                <p class="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                    My passion is building secure, scalable, and elegant web solutions with clean,
+                    maintainable code. I'm currently seeking Python Developer roles focused on
+                    Django, REST API development, and Full-Stack web projects.
+                </p>
+            </div>
 
-                            <!-- Bangladesh -->
-                            <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-lg">
-                                Bangladesh 🇧🇩
-                            </span>
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+                <div class="about-card bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm p-5 sm:p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800 dark:text-white">
+                        Open to Opportunities in:
+                    </h3>
 
-                            <!-- North America -->
-                            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-lg">
-                                United States 🇺🇸
-                            </span>
-                            <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-lg">
-                                Canada 🇨🇦
-                            </span>
-
-                            <!-- Europe -->
-                            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
-                                United Kingdom 🇬🇧
-                            </span>
-                            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
-                                Germany 🇩🇪
-                            </span>
-                            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
-                                Netherlands 🇳🇱
-                            </span>
-                            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
-                                Sweden 🇸🇪
-                            </span>
-                            <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
-                                Switzerland 🇨🇭
-                            </span>
-
-                            <!-- Middle East -->
-                            <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-lg">
-                                Dubai (UAE) 🇦🇪
-                            </span>
-                            <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-lg">
-                                Saudi Arabia 🇸🇦
-                            </span>
-                            <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-lg">
-                                Qatar 🇶🇦
-                            </span>
-
-                            <!-- Asia-Pacific -->
-                            <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
-                                Singapore 🇸🇬
-                            </span>
-                            <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
-                                Japan 🇯🇵
-                            </span>
-                            <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
-                                South Korea 🇰🇷
-                            </span>
-                            <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
-                                Australia 🇦🇺
-                            </span>
-
-                            <!-- Remote -->
-                            <span class="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300 rounded-lg">
-                                Remote / Worldwide 🌍
-                            </span>
-
-                        </div>
+                    <div class="about-location-grid">
+                        <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-lg">
+                            Bangladesh 🇧🇩
+                        </span>
+                        <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-lg">
+                            United States 🇺🇸
+                        </span>
+                        <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-lg">
+                            Canada 🇨🇦
+                        </span>
+                        <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
+                            United Kingdom 🇬🇧
+                        </span>
+                        <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
+                            Germany 🇩🇪
+                        </span>
+                        <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
+                            Netherlands 🇳🇱
+                        </span>
+                        <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
+                            Sweden 🇸🇪
+                        </span>
+                        <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-300 rounded-lg">
+                            Switzerland 🇨🇭
+                        </span>
+                        <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-lg">
+                            Dubai (UAE) 🇦🇪
+                        </span>
+                        <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-lg">
+                            Saudi Arabia 🇸🇦
+                        </span>
+                        <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-300 rounded-lg">
+                            Qatar 🇶🇦
+                        </span>
+                        <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
+                            Singapore 🇸🇬
+                        </span>
+                        <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
+                            Japan 🇯🇵
+                        </span>
+                        <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
+                            South Korea 🇰🇷
+                        </span>
+                        <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 rounded-lg">
+                            Australia 🇦🇺
+                        </span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300 rounded-lg">
+                            Remote / Worldwide 🌍
+                        </span>
                     </div>
-
                 </div>
-                
-                <!-- Skills Preview -->
-                <div class="space-y-6">
-                    <div class="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-6 text-gray-800 dark:text-white">Core Expertise</h3>
-                        
-                        <div class="space-y-4">
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="text-gray-700 dark:text-gray-300">Python & Django</span>
-                                    <span class="font-bold text-blue-600 dark:text-blue-400">95%</span>
-                                </div>
-                                <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                                    <div class="h-full bg-blue-600 rounded-full" style="width: 95%"></div>
-                                </div>
+
+                <div class="about-card about-skill-card bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm p-5 sm:p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-6 text-gray-800 dark:text-white">Core Expertise</h3>
+
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between gap-4 mb-2">
+                                <span class="text-gray-700 dark:text-gray-300">Python & Django</span>
+                                <span class="font-bold text-blue-600 dark:text-blue-400">95%</span>
                             </div>
-                            
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="text-gray-700 dark:text-gray-300">Django REST Framework</span>
-                                    <span class="font-bold text-blue-600 dark:text-blue-400">92%</span>
-                                </div>
-                                <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                                    <div class="h-full bg-blue-600 rounded-full" style="width: 92%"></div>
-                                </div>
+                            <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full" style="width: 95%"></div>
                             </div>
-                            
-                            <div>
-                                <div class="flex justify-between mb-1">
-                                    <span class="text-gray-700 dark:text-gray-300">React & Next.js</span>
-                                    <span class="font-bold text-blue-600 dark:text-blue-400">88%</span>
-                                </div>
-                                <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                                    <div class="h-full bg-blue-600 rounded-full" style="width: 88%"></div>
-                                </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between gap-4 mb-2">
+                                <span class="text-gray-700 dark:text-gray-300">Django REST Framework</span>
+                                <span class="font-bold text-blue-600 dark:text-blue-400">92%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between gap-4 mb-2">
+                                <span class="text-gray-700 dark:text-gray-300">React & Next.js</span>
+                                <span class="font-bold text-blue-600 dark:text-blue-400">88%</span>
+                            </div>
+                            <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full" style="width: 88%"></div>
                             </div>
                         </div>
                     </div>
@@ -999,7 +1189,23 @@
             <div class="grid lg:grid-cols-2 gap-12">
                 <!-- Contact Form -->
                 <div class="bg-gray-50 dark:bg-gray-700 p-8 rounded-xl shadow-sm">
-                    <form id="contactForm" class="space-y-6">
+                    <form
+                        id="contactForm"
+                        class="space-y-6"
+                        action="https://script.google.com/macros/s/AKfycbxZ5wl4Y1LxC8aZ9zZ6uGcVQKzjOy65E_gFFY8AFgu5E5D6xvxlyChA84D_SqS-anXOhg/exec"
+                        method="POST"
+                        data-script-url="https://script.google.com/macros/s/AKfycbxZ5wl4Y1LxC8aZ9zZ6uGcVQKzjOy65E_gFFY8AFgu5E5D6xvxlyChA84D_SqS-anXOhg/exec"
+                    >
+                        <input type="hidden" name="form_name" value="portfolio_contact">
+                        <input type="hidden" id="submittedAt" name="submitted_at" value="">
+                        <input type="hidden" id="sourcePage" name="source_page" value="">
+                        <input type="hidden" id="pageTitle" name="page_title" value="">
+
+                        <div class="hidden" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
                         <div>
                             <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2">Name</label>
                             <input type="text" id="name" name="name" autocomplete="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 outline-none transition-all" required>
@@ -1009,17 +1215,49 @@
                             <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2">Email</label>
                             <input type="email" id="email" name="email" autocomplete="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 outline-none transition-all" required>
                         </div>
-                        
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="phone" class="block text-gray-700 dark:text-gray-300 mb-2">Phone / WhatsApp</label>
+                                <input type="tel" id="phone" name="phone" autocomplete="tel" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 outline-none transition-all" placeholder="+880 1XXXXXXXXX">
+                            </div>
+
+                            <div>
+                                <label for="service" class="block text-gray-700 dark:text-gray-300 mb-2">Service Needed</label>
+                                <select id="service" name="service" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 outline-none transition-all" required>
+                                    <option value="">Select a service</option>
+                                    <option value="Website Development">Website Development</option>
+                                    <option value="Django Backend / API">Django Backend / API</option>
+                                    <option value="React Frontend">React Frontend</option>
+                                    <option value="Full-Stack Project">Full-Stack Project</option>
+                                    <option value="Bug Fix / Maintenance">Bug Fix / Maintenance</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="budget" class="block text-gray-700 dark:text-gray-300 mb-2">Budget Range</label>
+                            <select id="budget" name="budget" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 outline-none transition-all">
+                                <option value="">Select budget range</option>
+                                <option value="Under $500">Under $500</option>
+                                <option value="$500 - $1,000">$500 - $1,000</option>
+                                <option value="$1,000 - $3,000">$1,000 - $3,000</option>
+                                <option value="$3,000+">$3,000+</option>
+                                <option value="Need consultation">Need consultation</option>
+                            </select>
+                        </div>
+
                         <div>
                             <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2">Message</label>
-                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 outline-none transition-all" required></textarea>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:focus:ring-blue-800 outline-none transition-all" placeholder="Tell me about your project, timeline, and goals." required></textarea>
                         </div>
                         
                         <button type="submit" class="w-full px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all">
                             Send Message
                         </button>
                         
-                        <div id="formMessage" class="mt-4 text-center hidden"></div>
+                        <div id="formMessage" class="mt-4 text-center hidden" role="status" aria-live="polite"></div>
                     </form>
                 </div>
                 
@@ -1198,26 +1436,84 @@
         // Contact form submission
         const contactForm = document.getElementById('contactForm');
         const formMessage = document.getElementById('formMessage');
-        
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const name = document.getElementById('name').value;
-            
-            // In a real implementation, you would send this data to a server
-            // For this demo, we'll just show a success message
-            formMessage.textContent = `Thank you, ${name}! Your message has been sent. I'll get back to you soon.`;
-            formMessage.className = 'mt-4 text-center text-green-600 dark:text-green-400 font-medium';
+        const contactSubmitButton = contactForm.querySelector('button[type="submit"]');
+        const defaultSubmitButtonText = contactSubmitButton.textContent.trim();
+
+        function setFormMessage(message, type = 'success') {
+            const toneClass = type === 'success'
+                ? 'text-green-600 dark:text-green-400'
+                : 'text-red-600 dark:text-red-400';
+
+            formMessage.textContent = message;
+            formMessage.className = `mt-4 text-center ${toneClass} font-medium`;
             formMessage.classList.remove('hidden');
-            
-            // Reset form
-            contactForm.reset();
-            
-            // Hide message after 5 seconds
-            setTimeout(() => {
-                formMessage.classList.add('hidden');
-            }, 5000);
+        }
+
+        function setContactFormLoading(isLoading) {
+            contactSubmitButton.disabled = isLoading;
+            contactSubmitButton.textContent = isLoading ? 'Sending...' : defaultSubmitButtonText;
+            contactSubmitButton.classList.toggle('opacity-70', isLoading);
+            contactSubmitButton.classList.toggle('cursor-not-allowed', isLoading);
+        }
+        
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+                contactForm.reportValidity();
+                return;
+            }
+
+            if (document.getElementById('website').value) {
+                contactForm.reset();
+                return;
+            }
+
+            const scriptUrl = contactForm.dataset.scriptUrl || contactForm.action;
+            const formData = new FormData(contactForm);
+            const payload = Object.fromEntries(formData.entries());
+            const name = payload.name || 'there';
+
+            payload.submitted_at = new Date().toISOString();
+            payload.source_page = window.location.href;
+            payload.page_title = document.title;
+            delete payload.website;
+
+            setContactFormLoading(true);
+            formMessage.classList.add('hidden');
+
+            try {
+                const response = await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'cors',
+                    redirect: 'follow',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const responseText = await response.text();
+                const result = responseText ? JSON.parse(responseText) : {};
+
+                if (!response.ok || result.success === false) {
+                    throw new Error(result.error || 'Submission failed.');
+                }
+
+                setFormMessage(`Thank you, ${name}! Your message has been saved. Redirecting...`);
+
+                sessionStorage.setItem('contactSubmission', JSON.stringify({
+                    name,
+                    service: payload.service || ''
+                }));
+
+                contactForm.reset();
+                window.location.assign(new URL('thank-you.html', window.location.href).toString());
+            } catch (error) {
+                setFormMessage('Sorry, the message could not be sent. Please email me directly or try again.', 'error');
+            } finally {
+                setContactFormLoading(false);
+            }
         });
         
         // Gallery functionality
